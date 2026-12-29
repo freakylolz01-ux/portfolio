@@ -1,0 +1,44 @@
+:root{color-scheme:dark;--bg:#152033;--panel:#1b2942;--line:#33456a;--text:#edf1f7;--muted:#a9b6cc;--signal:#f2b84b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 Archivo,system-ui,sans-serif}
+.wrap{width:min(100% - 2.5rem,60rem);margin-inline:auto}
+h1,h2,h3{line-height:1.15}
+h1{font-size:clamp(2.75rem,9vw,5.5rem);font-weight:800;font-stretch:125%;overflow-wrap:anywhere}
+h2{font-size:1.75rem;font-stretch:125%;margin-bottom:1.5rem}
+h3{font-size:1.15rem;font-weight:700}
+a{color:var(--signal);text-underline-offset:.25em}
+a:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center;min-height:75vh;padding-block:4rem}
+.hero p{max-width:32ch;font-size:1.3rem;color:var(--muted);margin:1.25rem 0 2rem}
+nav,.contact{display:flex;flex-wrap:wrap;gap:.75rem 2rem}
+
+/* radar scope: a nod to the distance radar build */
+.scope{position:relative;width:16rem;aspect-ratio:1;border-radius:50%;border:1px solid var(--line);overflow:hidden;
+  background:repeating-radial-gradient(circle,transparent 0 2.6rem,var(--line) 2.6rem calc(2.6rem + 1px))}
+.scope::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(transparent 0 300deg,rgb(242 184 75/.4));animation:sweep 6s linear infinite}
+.scope i{position:absolute;top:28%;left:66%;width:.6rem;height:.6rem;border-radius:50%;background:var(--signal)}
+@keyframes sweep{to{transform:rotate(1turn)}}
+
+section{padding-block:3.5rem;border-top:1px solid var(--line)}
+article{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:.5rem 2rem;padding-block:1.5rem}
+article + article{border-top:1px dashed var(--line)}
+article p{color:var(--muted)}
+ul{list-style:none}
+li{display:flex;justify-content:space-between;gap:1rem;padding-block:.6rem;border-bottom:1px dashed var(--line)}
+li b{font-weight:500}
+li span{color:var(--muted);text-align:right}
+section h3{margin:1.5rem 0 .5rem}
+article h3{margin:0}
+#contact{padding-bottom:6rem}
+
+@media (max-width:40rem){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .scope{width:11rem;order:-1}
+  article{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .scope::before{animation:none}
+}
